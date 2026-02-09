@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:local_notification_flutter/noti_service.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  NotiService.instance.notiInit();
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Demo',
+      theme: ThemeData(
+
+        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+      ),
+      home: const MyHomePage(),
+    );
+  }
+}
+
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key});
+
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text("Notification Demo"),
+      ),
+      body: Center(
+
+        child: Column(
+
+          mainAxisAlignment: .center,
+          children: [
+            const Text('You have pushed the local Notification'),
+          ],
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: ()async{
+          await NotiService.instance.showNotification(
+            title: "Daily Notification",
+            body: "This is a daily notification",
+            id: 1
+          );
+        },
+        tooltip: 'Show Notification',
+        child: const Icon(Icons.notification_add),
+      ),
+    );
+  }
+}
