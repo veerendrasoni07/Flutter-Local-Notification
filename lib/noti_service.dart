@@ -1,8 +1,8 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotiService {
-
-  static final  NotiService instance = NotiService();
+  NotiService._();
+  static final  NotiService instance = NotiService._();
   final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
